@@ -447,6 +447,8 @@ proxies: # socks5
     port: 443
     cipher: chacha20-ietf-poly1305
     password: "password"
+    # 链式代理（可选）：取消下一行注释，ss2 就会通过 vmess 建连，最终出口仍是 ss2。
+    # dialer-proxy: vmess
     plugin: obfs
     plugin-opts:
       mode: tls # or http
@@ -1397,16 +1399,10 @@ proxies: # socks5
     interface-name: en1
     routing-mark: 6667
 proxy-groups:
-  # 代理链，目前 relay 可以支持 udp 的只有 vmess/vless/trojan/ss/ssr/tuic
-  # wireguard 目前不支持在 relay 中使用，请使用 proxy 中的 dialer-proxy 配置项
-  # Traffic: mihomo <-> http <-> vmess <-> ss1 <-> ss2 <-> Internet
-  - name: "relay"
-    type: relay
-    proxies:
-      - http
-      - vmess
-      - ss1
-      - ss2
+  # 链式代理：relay 组已被当前内核移除，组上写 dialer-proxy 也不会生效。
+  # 改为在节点上写 dialer-proxy，示例见 proxies 中 ss2 的注释。
+  # 前置需要手动切换时，把 dialer-proxy 指向一个 select 组。
+  # 注意：proxies 里的 type: gost-relay 是节点类型，不受影响。
 
   # url-test 将按照 url 测试结果使用延迟最低节点
   - name: "auto"

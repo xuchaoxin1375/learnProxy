@@ -195,7 +195,8 @@ function main(config) {
 | `url-test`     | 自动测速选最快 | 自动选择低延迟节点     |
 | `fallback`     | 故障转移       | 主节点不可用时自动切换 |
 | `load-balance` | 负载均衡       | 多节点分摊连接         |
-| `relay`        | 链式代理       | 前置代理、落地代理组合 |
+
+`relay` 组已被当前内核移除；链式代理改为在节点上写 `dialer-proxy`，值可以是节点名或策略组名。代理组上写 `dialer-proxy` 不会生效，内核会提示改到节点上。([链式代理](https://wiki.metacubex.one/config/proxies/dialer-proxy/))
 
 代理组字段中，`name` 和 `type` 是必需的；`proxies` 可引用节点或其他代理组，`use` 可引用代理提供者；健康检查常用 `url`、`interval`、`lazy`、`timeout` 等字段。([虚空终端](https://wiki.metacubex.one/en/config/proxy-groups/))
 
