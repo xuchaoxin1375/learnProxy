@@ -139,6 +139,7 @@ python3 render_profile.py --manifest ~/Desktop/spider_lb.profiles.local.json
 | 改了配置却没生效 | [mihomo@配置读取机制和配置文件的布局](./mihomo/mihomo@配置读取机制和配置文件的布局.md) |
 | 面板连不上、端口冲突、服务起不来 | [mihomo@运行状态检查@日志和故障排查@端口冲突问题](./mihomo/mihomo@运行状态检查@日志和故障排查@端口冲突问题.md) |
 | 用 API 或脚本控制内核 | [mihomo@api指南](./mihomo/mihomo@api指南.md) |
+| 买到的 HTTP(S) 代理怎么统一入口、轮换、分国家 | [HTTP代理池@购买代理的探活@网关@轮换](./mihomo/HTTP代理池@购买代理的探活@网关@轮换.md) |
 | 自建节点搭建记录 | [自建代理节点/一键搭建节点proxy.md](./自建代理节点/一键搭建节点proxy.md) |
 
 各脚本的 `--help` 也列了参数默认值、互斥关系与退出码，可以先用它查当前版本支持什么。
