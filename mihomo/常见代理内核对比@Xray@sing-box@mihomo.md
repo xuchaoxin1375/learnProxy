@@ -17,12 +17,14 @@
 | 典型用户     | 自建节点、精调协议、服务端部署               | 高级客户端、服务端、路由器、移动端                           | 桌面/移动代理客户端、订阅分流用户                            |
 | 代表能力     | VLESS、XTLS Vision、REALITY、XHTTP           | VLESS、VMess、Trojan、Shadowsocks、Hysteria2、TUIC、WireGuard/Tailscale endpoint、Tor、SSH 等 | VLESS、VMess、Trojan、Shadowsocks、Hysteria2、TUIC、WireGuard、Tailscale、OpenVPN、MASQUE 等 |
 | 规则系统     | `routing.rules`                              | `route.rules` 加 rule-set                                    | `rules` 加 rule-providers                                    |
-| 代理组       | 有 balancer，但不是 Clash 风格               | `selector`、`urltest` 等 outbound                            | `select`、`url-test`、`fallback`、`load-balance`、`relay`    |
+| 代理组       | 有 balancer，但不是 Clash 风格               | `selector`、`urltest` 等 outbound                            | `select`、`url-test`、`fallback`、`load-balance`             |
 | 订阅生态     | 通常依赖前端或转换器                         | 支持但生态更偏技术用户                                       | 最强，Clash/Mihomo 订阅生态成熟                              |
 | DNS 能力     | 内置 DNS，服务于路由、出站解析、透明代理劫持 | DNS 模块非常细，可配多种 DNS server、规则和 FakeIP           | Clash 风格 DNS，Fake-IP、nameserver-policy、proxy-server-nameserver 等 |
 | TUN 能力     | 已有 TUN inbound，平台自动配置能力较新       | TUN 能力强，尤其 Linux/Android/路由器场景                    | 客户端日常使用方便，前端支持普遍                             |
 | 新手友好度   | 中等偏难                                     | 偏难                                                         | 相对最友好                                                   |
 | 配置可维护性 | 强但字段多                                   | 强但变动较快，需要跟版本                                     | 订阅加规则维护最方便                                         |
+
+`relay` 组已被当前内核移除；需要链式代理时在节点上写 `dialer-proxy`。
 
 Xray 官方文档强调其原创协议包括 VLESS、XTLS、XUDP、XHTTP、REALITY，并说明其路由和 DNS 系统支持按域名、IP、端口、协议、进程、用户等维度进行细粒度调度。([xtls.github.io](https://xtls.github.io/en/)) sing-box 官方文档说明它使用 JSON 配置，主要结构包括 `dns`、`inbounds`、`outbounds`、`route`、`endpoints`、`services` 等模块。([Sing Box](https://sing-box.sagernet.org/configuration/)) Mihomo 文档则围绕 Clash 风格的 proxies、proxy-providers、proxy-groups、rules、rule-providers、DNS、TUN 等模块组织。([虚空终端](https://wiki.metacubex.one/en/config/))
 

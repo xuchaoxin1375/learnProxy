@@ -377,7 +377,8 @@ proxies:
 | `url-test`     | 测速后选择延迟低的节点   | 自动选低延迟             |
 | `fallback`     | 按顺序选择第一个可用节点 | 稳定优先                 |
 | `load-balance` | 多节点分配连接           | 代理池、并发出口分散     |
-| `relay`        | 链式代理                 | 特殊场景，不建议新手使用 |
+
+`relay` 组已被当前内核移除；链式代理改为在节点上写 `dialer-proxy`，值可以是节点名或策略组名。([链式代理](https://wiki.metacubex.one/config/proxies/dialer-proxy/))
 
 Mihomo 的代理组可引用 `proxies` 或 `proxy-providers`，`url` 是健康检查地址，`interval` 是健康检查间隔，`filter` 和 `exclude-filter` 可按关键词或正则筛选节点，`include-all` 可包含所有出站代理和代理集合。([MetaCubex](https://wiki.metacubex.one/en/config/proxy-groups/))
 
